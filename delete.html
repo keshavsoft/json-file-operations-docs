@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 4: Delete | JSON File Operations Story</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/nav.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./index.html">
+        <span class="logo-badge">JSON</span>
+        <span>File Operations Story</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./index.html">Story Overview</a></li>
+          <li><a href="./create.html">1. Create</a></li>
+          <li><a href="./read.html">2. Read</a></li>
+          <li><a href="./update.html">3. Update</a></li>
+          <li><a href="./delete.html" aria-current="page">4. Delete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+
+    <section class="hero">
+      <p class="eyebrow eyebrow-delete">Chapter 4 · Delete</p>
+      <h1 id="content" tabindex="-1"><code>@keshavsoft/json-file-operations-delete</code> (v1.0.0 · <code>src/v1</code>)</h1>
+      <p class="lead">
+        The final act cleans up records when they are no longer needed—by ID, by list of IDs, by position,
+        by nested dot-path match, or by resetting the entire file back to <code>[]</code>.
+      </p>
+    </section>
+
+    <h2>Install &amp; Import</h2>
+    <div class="code-block"><pre><code>npm install @keshavsoft/json-file-operations-delete</code></pre></div>
+    <div class="code-block"><pre><code>import {
+  deleteById,
+  deleteByIds,
+  deleteByPath,
+  deleteAt,
+  deleteAll
+} from "@keshavsoft/json-file-operations-delete";</code></pre></div>
+
+    <h2>Scene: Pruning <code>sample.json</code></h2>
+    <div class="split-grid">
+      <div class="panel">
+        <h3>Calling <code>deleteById(filePath, 1)</code></h3>
+        <div class="code-block"><pre><code>const removed = await deleteById(filePath, 1);
+// Returns removed row:
+// { id: 1, name: "Alpha", group: { name: "A" }, tokenNumber: 2 }</code></pre></div>
+      </div>
+      <div class="panel">
+        <h3>Remaining File Contents</h3>
+        <div class="code-block"><pre><code>[
+  { "id": 2, "name": "Beta", "group": { "name": "B" }, "tokenNumber": 5 }
+]</code></pre></div>
+      </div>
+    </div>
+
+    <h2>All 5 Delete Actions</h2>
+    <div class="action-list">
+      <article class="action-card">
+        <h3><code>deleteById(filePath, id)</code></h3>
+        <div class="signature">deleteById(filePath, id) → Promise&lt;object | null&gt;</div>
+        <p>Removes the first row matching <code>row.id === id</code>, persists the remaining rows, and returns the removed object (or <code>null</code> if not found).</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>deleteByIds(filePath, ids)</code></h3>
+        <div class="signature">deleteByIds(filePath, ids) → Promise&lt;object[]&gt;</div>
+        <p>Removes all rows whose <code>row.id</code> is in <code>ids</code> and returns the removed rows array. Throws <code>TypeError</code> if <code>ids</code> is not an array.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>deleteByPath(filePath, propertyPath, value)</code></h3>
+        <div class="signature">deleteByPath(filePath, propertyPath, value) → Promise&lt;object[]&gt;</div>
+        <p>Removes every row where dot-separated <code>propertyPath</code> strictly equals <code>value</code> and returns the removed rows. Throws <code>TypeError</code> if <code>propertyPath</code> is not a non-empty string.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>deleteAt(filePath, index)</code></h3>
+        <div class="signature">deleteAt(filePath, index) → Promise&lt;object | null&gt;</div>
+        <p>Removes the row at non-negative integer <code>index</code> and returns it, or returns <code>null</code> if <code>index &gt;= rows.length</code>. Throws <code>RangeError</code> if <code>index &lt; 0</code> or non-integer.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>deleteAll(filePath)</code></h3>
+        <div class="signature">deleteAll(filePath) → Promise&lt;[]&gt;</div>
+        <p>Writes <code>[]</code> to <code>filePath</code> (creating parent directories if needed) and returns <code>[]</code>.</p>
+      </article>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="pager-link" href="./update.html">← Previous: Chapter 3 — Update</a>
+      <a class="pager-link" href="./index.html">Back to Story Overview →</a>
+    </nav>
+  </main>
+
+  <footer>
+    KeshavSoft · Chapter 4 of 4 · <code>@keshavsoft/json-file-operations-delete</code>
+  </footer>
+</body>
+</html>
