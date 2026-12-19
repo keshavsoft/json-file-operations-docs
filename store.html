@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use JsonFileStore to combine JSON file Create, Read, Update, and Delete operations through one configured instance.">
+<title>Store | JSON File Operations</title><link rel="stylesheet" href="assets/styles.css">
+</head><body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./index.html"><span class="logo-badge">JSON</span><span>File Operations</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./index.html">Overview</a></li><li><a href="./create.html">1. Create</a></li><li><a href="./read.html">2. Read</a></li><li><a href="./update.html">3. Update</a></li><li><a href="./delete.html">4. Delete</a></li><li><a href="./store.html">5. Store</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main>
+<section class="hero"><p class="eyebrow">Package 05 · Unified API</p><h1 id="content" tabindex="-1">Store</h1><p class="lead">A single configured class that brings the four JSON file operation packages together. Configure a data root once, then work with named resources.</p><p><a class="button" href="https://www.npmjs.com/package/json-file-operations-store">View on npm</a> <a class="button secondary" href="https://github.com/keshavsoft/json-file-operations-store">GitHub</a></p></section>
+<section class="section"><h2>Install</h2><div class="code-block"><pre><code>npm install json-file-operations-store</code></pre></div>
+<h2>Configure the store</h2><div class="code-block"><pre><code>import JsonFileStore from "json-file-operations-store";
+
+const dataStore = new JsonFileStore();
+dataStore.configure({ dataRoot: new URL("./data/", import.meta.url) });
+
+const receipts = dataStore.resource("receipts");
+const created = await receipts.append({ description: "Consultation" });
+console.log("Created:", created);
+
+const rows = await receipts.readAll();
+console.log("Receipts:", rows);</code></pre></div>
+<h2>Why resource()?</h2><p><code>resource("receipts")</code> binds a resource name once. The returned object exposes the same CRUD operations without requiring the resource name on every call.</p>
+<h2>Included operation groups</h2><ul><li>Read: <code>readAll</code>, <code>readById</code>, <code>readByIds</code>, <code>readFirst</code>, <code>readLast</code>, <code>readByIndex</code>, <code>readByPath</code></li><li>Create: <code>append</code>, <code>appendWithTimeStamp</code>, <code>appendWithTSToken</code>, <code>appendMany</code>, <code>prepend</code>, <code>insertAt</code></li><li>Update: <code>updateById</code>, <code>replaceById</code>, <code>mergeById</code>, <code>updateMany</code>, <code>updateWithTimeStamp</code></li><li>Delete: <code>deleteById</code>, <code>deleteByIds</code>, <code>deleteByPath</code>, <code>deleteAt</code>, <code>deleteAll</code></li></ul>
+<p>Writes to the same resolved file are queued within a single Store instance and Node.js process. This is not a cross-process lock.</p>
+<h2>Links</h2><p><a href="https://www.npmjs.com/package/json-file-operations-store">npm package</a> · <a href="https://github.com/keshavsoft/json-file-operations-store">GitHub repository</a></p></section>
+</main><footer class="site-footer"><p>Built by <a href="https://github.com/keshavsoft">KeshavSoft</a> · <a href="https://github.com/keshavsoft/json-file-operations-docs">Documentation repository</a></p></footer><script type="module" src="./assets/nav.js"></script>
+</body></html>

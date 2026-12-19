@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 1: Create | JSON File Operations Story</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/nav.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./index.html">
+        <span class="logo-badge">JSON</span>
+        <span>File Operations Story</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./index.html">Story Overview</a></li>
+          <li><a href="./create.html" aria-current="page">1. Create</a></li>
+          <li><a href="./read.html">2. Read</a></li>
+          <li><a href="./update.html">3. Update</a></li>
+          <li><a href="./delete.html">4. Delete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+
+    <section class="hero">
+      <p class="eyebrow eyebrow-create">Chapter 1 · Create</p>
+      <h1 id="content" tabindex="-1"><code>json-file-operations-create</code> (v1.2.1 · <code>src/v2</code>)</h1>
+      <p class="lead">
+        Every story starts with writing the first records. Pass a JSON file path and an object (or array of objects),
+        and the create actions safely read the existing rows, assign missing IDs or metadata, create parent directories
+        if needed, and persist the updated array.
+      </p>
+    </section>
+
+    <h2>Install &amp; Import</h2>
+    <div class="code-block"><pre><code>npm install json-file-operations-create</code></pre></div>
+    <div class="code-block"><pre><code>import {
+  append,
+  appendMany,
+  appendWithTimeStamp,
+  appendWithTSToken,
+  prepend,
+  insertAt
+} from "json-file-operations-create";</code></pre></div>
+
+    <h2>Scene: Creating Records in <code>sample.json</code></h2>
+    <div class="split-grid">
+      <div class="panel">
+        <h3>Before (<code>input/json/sample.json</code>)</h3>
+        <div class="code-block"><pre><code>[
+  { "id": 1, "name": "Alpha", "tokenNumber": 2 },
+  { "id": 2, "name": "Beta", "tokenNumber": 5 }
+]</code></pre></div>
+      </div>
+      <div class="panel">
+        <h3>After <code>appendWithTSToken(filePath, { name: "Gamma" })</code></h3>
+        <div class="code-block"><pre><code>[
+  { "id": 1, "name": "Alpha", "tokenNumber": 2 },
+  { "id": 2, "name": "Beta", "tokenNumber": 5 },
+  {
+    "name": "Gamma",
+    "id": 1797570850014,
+    "createdAt": "2026-12-18T05:14:10.014Z",
+    "tokenNumber": 6
+  }
+]</code></pre></div>
+      </div>
+    </div>
+
+    <h2>All 6 Create Actions</h2>
+    <div class="action-list">
+      <article class="action-card">
+        <h3><code>append(filePath, row)</code></h3>
+        <div class="signature">append(filePath, row) → Promise&lt;object&gt;</div>
+        <p>Appends one plain object to the end of the array. Assigns <code>row.id ?? Date.now()</code> and throws <code>TypeError</code> if <code>row</code> is not a non-array object.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>appendMany(filePath, items)</code></h3>
+        <div class="signature">appendMany(filePath, items) → Promise&lt;object[]&gt;</div>
+        <p>Appends an array of objects in one write, generating <code>item.id ?? `${Date.now()}-${i}`</code> for items without an <code>id</code>. Throws <code>TypeError</code> if <code>items</code> is not an array.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>appendWithTimeStamp(filePath, row)</code></h3>
+        <div class="signature">appendWithTimeStamp(filePath, row) → Promise&lt;object&gt;</div>
+        <p>Appends an object with <code>id: row.id ?? Date.now()</code> and <code>createdAt: row.createdAt ?? new Date().toISOString()</code>.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>appendWithTSToken(filePath, row)</code></h3>
+        <div class="signature">appendWithTSToken(filePath, row) → Promise&lt;object&gt;</div>
+        <p>Appends an object with <code>id</code>, <code>createdAt</code>, and sequential <code>tokenNumber: row.tokenNumber ?? maxToken + 1</code> computed from existing finite <code>tokenNumber</code> values.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>prepend(filePath, row)</code></h3>
+        <div class="signature">prepend(filePath, row) → Promise&lt;object&gt;</div>
+        <p>Inserts a new row at index <code>0</code> using <code>rows.unshift(created)</code> with <code>id: row.id ?? Date.now()</code>.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>insertAt(filePath, index, row)</code></h3>
+        <div class="signature">insertAt(filePath, index, row) → Promise&lt;object&gt;</div>
+        <p>Inserts a new row at a non-negative integer <code>index</code>. Throws <code>RangeError</code> if <code>index &lt; 0</code>, non-integer, or <code>index &gt; rows.length</code>.</p>
+      </article>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="pager-link" href="./index.html">← Back: Story Overview</a>
+      <a class="pager-link" href="./read.html">Next: Chapter 2 — Read →</a>
+    </nav>
+  </main>
+
+  <footer>
+    KeshavSoft · Chapter 1 of 4 · <code>json-file-operations-create</code>
+  </footer>
+</body>
+</html>

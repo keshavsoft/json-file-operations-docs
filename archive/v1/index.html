@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview | JSON File Operations Story</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/nav.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./index.html">
+        <span class="logo-badge">JSON</span>
+        <span>File Operations Story</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./index.html" aria-current="page">Story Overview</a></li>
+          <li><a href="./create.html">1. Create</a></li>
+          <li><a href="./read.html">2. Read</a></li>
+          <li><a href="./update.html">3. Update</a></li>
+          <li><a href="./delete.html">4. Delete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+
+    <section class="hero">
+      <p class="eyebrow">Flat-File JSON CRUD · Node.js ESM</p>
+      <h1 id="content" tabindex="-1">The Story of Four Flat-File JSON Packages</h1>
+      <p class="lead">
+        Instead of running a database server or CLI binary, you keep a plain JSON array file on disk, pass its
+        <code>filePath</code> into imported Node.js functions, and receive structured results right back.
+      </p>
+    </section>
+
+    <h2>How the Four Chapters Fit Together</h2>
+    <p>
+      Every package follows the same contract: each action is an async ES module function imported via <code>npm</code>
+      (no <code>npx</code> CLI), taking <code>filePath</code> as its first parameter. Missing files read as <code>[]</code>,
+      non-array JSON files throw a <code>TypeError</code>, and writes automatically create missing parent directories.
+    </p>
+
+    <div class="story-grid">
+      <article class="story-card">
+        <span class="eyebrow eyebrow-create">Chapter 1</span>
+        <h3>Create</h3>
+        <p>Start a new <code>data.json</code> file or add records with auto-generated IDs, timestamps, or daily-style token numbers.</p>
+        <a class="card-link" href="./create.html">Read Chapter 1: Create →</a>
+      </article>
+
+      <article class="story-card">
+        <span class="eyebrow eyebrow-read">Chapter 2</span>
+        <h3>Read</h3>
+        <p>Query rows without modifying the file: all rows, single/multiple IDs, first/last, index, or nested dot-path values.</p>
+        <a class="card-link" href="./read.html">Read Chapter 2: Read →</a>
+      </article>
+
+      <article class="story-card">
+        <span class="eyebrow eyebrow-update">Chapter 3</span>
+        <h3>Update</h3>
+        <p>Merge partial edits, replace whole objects, update in batches, or attach an <code>updatedAt</code> timestamp while protecting <code>id</code>.</p>
+        <a class="card-link" href="./update.html">Read Chapter 3: Update →</a>
+      </article>
+
+      <article class="story-card">
+        <span class="eyebrow eyebrow-delete">Chapter 4</span>
+        <h3>Delete</h3>
+        <p>Remove rows by ID, ID list, index, nested property path, or clear the entire flat file back to <code>[]</code>.</p>
+        <a class="card-link" href="./delete.html">Read Chapter 4: Delete →</a>
+      </article>
+    </div>
+
+    <h2>One Flat File Through All Four Acts</h2>
+    <div class="split-grid">
+      <div class="panel">
+        <h3>Calling Code (<code>npm</code> ESM Imports)</h3>
+        <div class="code-block"><pre><code>import { appendWithTSToken } from "json-file-operations-create";
+import { readByPath } from "json-file-operations-read";
+import { updateWithTimeStamp } from "@keshavsoft/json-file-operations-update";
+import { deleteById } from "@keshavsoft/json-file-operations-delete";
+
+const filePath = "./data/users.json";
+
+// 1. Create
+const created = await appendWithTSToken(filePath, {
+  name: "Alpha",
+  group: { name: "A" }
+});
+
+// 2. Read
+const groupA = await readByPath(filePath, "group.name", "A");
+
+// 3. Update
+const updated = await updateWithTimeStamp(filePath, created.id, {
+  name: "Alpha Updated"
+});
+
+// 4. Delete
+const removed = await deleteById(filePath, created.id);</code></pre></div>
+      </div>
+
+      <div class="panel">
+        <h3>What Happens in <code>./data/users.json</code></h3>
+        <div class="code-block"><pre><code>// After Chapter 1 (appendWithTSToken)
+[
+  {
+    "name": "Alpha",
+    "group": { "name": "A" },
+    "id": 1797570850014,
+    "createdAt": "2026-12-18T05:14:10.014Z",
+    "tokenNumber": 1
+  }
+]
+
+// After Chapter 3 (updateWithTimeStamp)
+[
+  {
+    "name": "Alpha Updated",
+    "group": { "name": "A" },
+    "id": 1797570850014,
+    "createdAt": "2026-12-18T05:14:10.014Z",
+    "tokenNumber": 1,
+    "updatedAt": "2026-12-18T05:15:02.110Z"
+  }
+]
+
+// After Chapter 4 (deleteById)
+[]</code></pre></div>
+      </div>
+    </div>
+
+    <h2>Package Directory &amp; Version Map</h2>
+    <div tabindex="0" role="region" aria-labelledby="pkg-table-caption" class="table-wrapper">
+      <table class="responsive-table">
+        <caption id="pkg-table-caption">All four packages in json-file-operations-actions-v1</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chapter</th>
+            <th scope="col">Package Name</th>
+            <th scope="col">Version</th>
+            <th scope="col">Active Implementation</th>
+            <th scope="col">Exported Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="./create.html">1. Create</a></th>
+            <td data-label="Package Name"><code>json-file-operations-create</code></td>
+            <td data-label="Version"><code>1.2.1</code></td>
+            <td data-label="Active Implementation"><code>src/v2/index.js</code></td>
+            <td data-label="Exported Actions">6 (<code>append</code>, <code>appendMany</code>, <code>appendWithTimeStamp</code>, <code>appendWithTSToken</code>, <code>prepend</code>, <code>insertAt</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="./read.html">2. Read</a></th>
+            <td data-label="Package Name"><code>json-file-operations-read</code></td>
+            <td data-label="Version"><code>1.0.0</code></td>
+            <td data-label="Active Implementation"><code>src/v1/index.js</code></td>
+            <td data-label="Exported Actions">7 (<code>readAll</code>, <code>readById</code>, <code>readByIds</code>, <code>readFirst</code>, <code>readLast</code>, <code>readByIndex</code>, <code>readByPath</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="./update.html">3. Update</a></th>
+            <td data-label="Package Name"><code>@keshavsoft/json-file-operations-update</code></td>
+            <td data-label="Version"><code>1.0.0</code></td>
+            <td data-label="Active Implementation"><code>src/v1/index.js</code></td>
+            <td data-label="Exported Actions">5 (<code>updateById</code>, <code>replaceById</code>, <code>mergeById</code>, <code>updateMany</code>, <code>updateWithTimeStamp</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="./delete.html">4. Delete</a></th>
+            <td data-label="Package Name"><code>@keshavsoft/json-file-operations-delete</code></td>
+            <td data-label="Version"><code>1.0.0</code></td>
+            <td data-label="Active Implementation"><code>src/v1/index.js</code></td>
+            <td data-label="Exported Actions">5 (<code>deleteById</code>, <code>deleteByIds</code>, <code>deleteByPath</code>, <code>deleteAt</code>, <code>deleteAll</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <span></span>
+      <a class="pager-link" href="./create.html">Next: Chapter 1 — Create →</a>
+    </nav>
+  </main>
+
+  <footer>
+    KeshavSoft · <code>json-file-operations-actions-v1</code> · Node.js <code>&gt;=20</code> ES Modules
+  </footer>
+</body>
+</html>

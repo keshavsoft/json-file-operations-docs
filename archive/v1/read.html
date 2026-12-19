@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 2: Read | JSON File Operations Story</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/nav.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./index.html">
+        <span class="logo-badge">JSON</span>
+        <span>File Operations Story</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./index.html">Story Overview</a></li>
+          <li><a href="./create.html">1. Create</a></li>
+          <li><a href="./read.html" aria-current="page">2. Read</a></li>
+          <li><a href="./update.html">3. Update</a></li>
+          <li><a href="./delete.html">4. Delete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+
+    <section class="hero">
+      <p class="eyebrow eyebrow-read">Chapter 2 · Read</p>
+      <h1 id="content" tabindex="-1"><code>json-file-operations-read</code> (v1.0.0 · <code>src/v1</code>)</h1>
+      <p class="lead">
+        Once records live in your flat JSON file, you need clean ways to inspect them without touching disk state.
+        If the file does not exist yet (<code>ENOENT</code>), reads safely return <code>[]</code> (or <code>null</code>
+        for single-row lookups).
+      </p>
+    </section>
+
+    <h2>Install &amp; Import</h2>
+    <div class="code-block"><pre><code>npm install json-file-operations-read</code></pre></div>
+    <div class="code-block"><pre><code>import {
+  readAll,
+  readById,
+  readByIds,
+  readFirst,
+  readLast,
+  readByIndex,
+  readByPath
+} from "json-file-operations-read";</code></pre></div>
+
+    <h2>Scene: Querying <code>sample.json</code></h2>
+    <div class="split-grid">
+      <div class="panel">
+        <h3>Source File (<code>sample.json</code>)</h3>
+        <div class="code-block"><pre><code>[
+  { "id": 1, "name": "Alpha", "group": { "name": "A" }, "tokenNumber": 2 },
+  { "id": 2, "name": "Beta", "group": { "name": "B" }, "tokenNumber": 5 }
+]</code></pre></div>
+      </div>
+      <div class="panel">
+        <h3>Sample Calls &amp; Outputs</h3>
+        <div class="code-block"><pre><code>await readById(filePath, 1);
+// → { id: 1, name: "Alpha", group: { name: "A" }, tokenNumber: 2 }
+
+await readByPath(filePath, "group.name", "B");
+// → [{ id: 2, name: "Beta", group: { name: "B" }, tokenNumber: 5 }]
+
+await readLast(filePath);
+// → { id: 2, name: "Beta", group: { name: "B" }, tokenNumber: 5 }</code></pre></div>
+      </div>
+    </div>
+
+    <h2>All 7 Read Actions</h2>
+    <div class="action-list">
+      <article class="action-card">
+        <h3><code>readAll(filePath)</code></h3>
+        <div class="signature">readAll(filePath) → Promise&lt;object[]&gt;</div>
+        <p>Returns the full parsed JSON array from <code>filePath</code>, or <code>[]</code> if the file does not exist.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>readById(filePath, id)</code></h3>
+        <div class="signature">readById(filePath, id) → Promise&lt;object | null&gt;</div>
+        <p>Finds the first row where <code>row.id === id</code>, or returns <code>null</code> when no match exists.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>readByIds(filePath, ids)</code></h3>
+        <div class="signature">readByIds(filePath, ids) → Promise&lt;object[]&gt;</div>
+        <p>Filters rows whose <code>row.id</code> appears in the <code>ids</code> array. Throws <code>TypeError</code> if <code>ids</code> is not an array.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>readFirst(filePath)</code></h3>
+        <div class="signature">readFirst(filePath) → Promise&lt;object | null&gt;</div>
+        <p>Returns the first row (<code>rows[0]</code>), or <code>null</code> if the file is empty.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>readLast(filePath)</code></h3>
+        <div class="signature">readLast(filePath) → Promise&lt;object | null&gt;</div>
+        <p>Returns the final row (<code>rows.at(-1)</code>), or <code>null</code> if the file is empty.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>readByIndex(filePath, index)</code></h3>
+        <div class="signature">readByIndex(filePath, index) → Promise&lt;object | null&gt;</div>
+        <p>Returns the row at integer <code>index</code>, or <code>null</code> if out of bounds. Throws <code>TypeError</code> if <code>index</code> is not an integer.</p>
+      </article>
+
+      <article class="action-card">
+        <h3><code>readByPath(filePath, propertyPath, value)</code></h3>
+        <div class="signature">readByPath(filePath, propertyPath, value) → Promise&lt;object[]&gt;</div>
+        <p>Walks dot-separated keys (such as <code>"group.name"</code>) on each row and returns all rows strictly matching <code>value</code>. Throws <code>TypeError</code> if <code>propertyPath</code> is not a non-empty string.</p>
+      </article>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="pager-link" href="./create.html">← Previous: Chapter 1 — Create</a>
+      <a class="pager-link" href="./update.html">Next: Chapter 3 — Update →</a>
+    </nav>
+  </main>
+
+  <footer>
+    KeshavSoft · Chapter 2 of 4 · <code>json-file-operations-read</code>
+  </footer>
+</body>
+</html>
